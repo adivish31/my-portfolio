@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color variables */
+  --color-background: #ffffff;
+  --color-background-dark: #0a0a0a;
+  
+  --color-foreground: #0a0a0a;
+  --color-foreground-dark:  #fafafa;
+  
+  --color-muted: #737373;
+  --color-muted-dark: #a3a3a3;
+  
+  --color-border: #e5e5e5;
+  --color-border-dark: #262626;
+  
+  --color-card: #fafafa;
+  --color-card-dark: #171717;
+  
+  --color-accent: #0070f3;
+  --color-accent-dark: #3b82f6;
+
+  /* Font families */
+  --font-family-sans: "Inter", sans-serif;
+  --font-family-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* Max widths */
+  --max-width-container: 920px;
+  --max-width-terminal: 700px;
+
+  /* Custom animations */
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-ping-slow: ping 1. 4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-border-sweep: borderSweep 5s linear infinite;
+  --animate-role-blur-in: roleBlurIn 0.55s ease forwards;
+  --animate-role-blur-out: roleBlurOut 0.35s ease forwards;
+  --animate-shooting-star-1: shootingStarHeroA 6s ease-in-out infinite;
+  --animate-shooting-star-2: shootingStarHeroB 7. 5s ease-in-out infinite 1.8s;
+  --animate-shooting-star-3: shootingStarHeroC 8.5s ease-in-out infinite 3.2s;
+  --animate-shooting-star-4: shootingStarHeroD 9.5s ease-in-out infinite 4.4s;
+  --animate-hint-fade: hintFade 4s ease-in-out infinite;
+  --animate-arrow-pulse: arrowPulse 2s ease-in-out infinite;
+
+  /* Keyframes */
+  @keyframes borderSweep {
+    0% { background-position: 0% 0; }
+    100% { background-position: 300% 0; }
+  }
+
+  @keyframes roleBlurIn {
+    0% {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(10px) scale(0.98);
+    }
+    60% {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+    100% { opacity: 0.9; }
+  }
+
+  @keyframes roleBlurOut {
+    0% {
+      opacity: 0.9;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+
+  @keyframes shootingStarHeroA {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: 1; }
+    80% { opacity: 0.7; }
+    100% { transform: translate(620px, 260px); opacity: 0; }
+  }
+
+  @keyframes shootingStarHeroB {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: 1; }
+    80% { opacity: 0.7; }
+    100% { transform: translate(540px, -230px); opacity: 0; }
+  }
+
+  @keyframes shootingStarHeroC {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: 1; }
+    80% { opacity: 0.7; }
+    100% { transform: translate(590px, 210px); opacity: 0; }
+  }
+
+  @keyframes shootingStarHeroD {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: 1; }
+    80% { opacity: 0.7; }
+    100% { transform: translate(520px, -260px); opacity: 0; }
+  }
+
+  @keyframes hintFade {
+    0%, 100% { opacity: 0.45; }
+    40% { opacity: 0.75; }
+  }
+
+  @keyframes arrowPulse {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(2px); opacity: 1; }
+  }
+}
+
+/* Base styles */
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  : root {
+    --color-background: var(--color-background-dark);
+    --color-foreground: var(--color-foreground-dark);
+    --color-muted: var(--color-muted-dark);
+    --color-border: var(--color-border-dark);
+    --color-card: var(--color-card-dark);
+    --color-accent: var(--color-accent-dark);
+  }
+}
+
+. dark {
+  --color-background: var(--color-background-dark);
+  --color-foreground:  var(--color-foreground-dark);
+  --color-muted: var(--color-muted-dark);
+  --color-border: var(--color-border-dark);
+  --color-card: var(--color-card-dark);
+  --color-accent: var(--color-accent-dark);
+}
